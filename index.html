@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LITHO Arquitetura &amp; Interiores — Casa Cala</title>
+<meta name="description" content="Arquitetura, sentida de outro jeito. Casas moldadas ao seu jeito de viver — pedra, vidro, luz e mar.">
+<script src="script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ABERTURA: a planta se desenha e a interface se monta peça por peça -->
+<div id="loader" aria-hidden="true">
+  <div class="grid-bg"></div>
+  <div class="stage">
+    <div class="blueprint">
+      <div class="pieces"><i class="piece"></i><i class="piece"></i><i class="piece"></i><i class="piece"></i></div>
+      <svg viewBox="0 0 560 240" role="img" aria-label="Desenho da Casa Cala se formando">
+        <line class="ln thin d1" x1="20" y1="212" x2="540" y2="212"/>
+        <path class="ln d2" d="M70 212 V110 H300 V212"/>
+        <path class="ln d2" d="M52 110 H318"/>
+        <path class="ln thin d3" d="M96 212 V136 H168 V212 M196 212 V136 H274 V212"/>
+        <path class="ln d3" d="M330 212 V150 H470 V212"/>
+        <path class="ln thin d4" d="M330 150 H500 M356 212 V176 H444 V212"/>
+        <path class="ln thin d4" d="M70 110 V84 H300 V110"/>
+        <circle class="ln d5" cx="492" cy="58" r="24"/>
+        <path class="ln thin d5" d="M40 232 H520 M40 226 v12 M520 226 v12"/>
+      </svg>
+      <div class="loader-logo"><span>L</span><span>I</span><span>T</span><span>H</span><span>O</span></div>
+      <p class="loader-sub mono">Arquitetura &amp; Interiores</p>
+      <div class="loader-bar"><i id="loaderFill"></i></div>
+      <div class="loader-row mono"><span id="loaderStatus">desenhando a planta…</span><span id="loaderPct">0%</span></div>
+    </div>
+  </div>
+  <button id="skipLoader" type="button">Pular abertura →</button>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#inicio">LITH<b>O</b><small>Arquitetura &amp; Interiores</small></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#materiais">Materiais</a>
+    </nav>
+    <a class="nav-cta" href="#comecar">Comece um projeto</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#materiais">Materiais</a>
+    <a href="#comecar">Comece um projeto →</a>
+  </nav>
+</header>
+
+<main>
+<!-- CAPA: Casa Cala -->
+<section class="hero" id="inicio">
+  <div class="hero-media" id="heroMedia">
+    <img src="casa-cala.jpg" alt="Casa Cala: villa de pedra, concreto e vidro com piscina de borda infinita voltada para o mar no pôr do sol">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="hero-frame assemble" style="--d:.55s"></div>
+  <p class="hero-side mono assemble" style="--d:.7s">Casa Cala — pedra · vidro · mar</p>
+  <div class="hero-content">
+    <p class="hero-eyebrow mono assemble" style="--d:.3s">LITHO · Arquitetura &amp; Interiores</p>
+    <h1>
+      <span class="mask-line" style="--d:.38s"><span>Arquitetura,</span></span>
+      <span class="mask-line" style="--d:.5s"><span><span class="serif">sentida</span> de</span></span>
+      <span class="mask-line" style="--d:.62s"><span>outro jeito.</span></span>
+    </h1>
+    <p class="hero-sub assemble" style="--d:.72s">Casas moldadas ao seu jeito de viver — pedra, vidro e luz, na medida exata da sua vida.</p>
+    <div class="hero-actions assemble" style="--d:.84s">
+      <a class="btn btn-solid" href="#tour">Entrar na Casa Cala <span class="arr">↓</span></a>
+      <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+  <div class="hero-meta assemble" style="--d:.95s">
+    <div class="wrap">
+      <span class="mono"><b>01</b> / Casa Cala</span>
+      <span class="mono">Piscina de borda infinita</span>
+      <span class="mono">Pedra · Concreto · Vidro</span>
+      <span class="scroll-hint mono">Role para entrar <i></i></span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Pedra <span class="serif">e</span> vidro ✦ Luz <span class="serif">e</span> sombra ✦ Concreto ✦ Madeira ✦ Mar ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- TOUR: do exterior para o interior na rolagem -->
+<section class="tour" id="tour" aria-label="Tour pela Casa Cala">
+  <div class="tour-sticky">
+    <div class="tour-img exterior" id="tourExt">
+      <img src="casa-cala.jpg" alt="Exterior da Casa Cala ao entardecer, com a piscina de borda infinita e o mar ao fundo">
+    </div>
+    <div class="tour-img interior" id="tourInt">
+      <img src="interior.jpg" alt="Interior da Casa Cala: sala minimalista clara, sofá branco, luminária de piso e luz quente">
+    </div>
+    <div class="tour-shade"></div>
+    <div class="tour-ui">
+      <div class="tour-steps mono" id="tourSteps">
+        <span class="on">01 · Exterior</span><span>02 · A travessia</span><span>03 · Interior</span>
+      </div>
+      <div class="tour-caption" id="tourCaption">
+        <article class="on">
+          <p class="mono">Fora — a casa e a paisagem</p>
+          <h2>Pedra, vidro <span class="serif">e o mar</span> no horizonte.</h2>
+          <p>A Casa Cala nasce da encosta: volumes de pedra e concreto, panos de vidro e uma piscina que se dissolve no oceano.</p>
+        </article>
+        <article>
+          <p class="mono">A travessia — continue rolando</p>
+          <h2>Atravesse <span class="serif">o vidro.</span></h2>
+          <p>Sem portas, sem interrupção: o deck vira sala, a sombra vira luz quente. É assim que a casa recebe você.</p>
+        </article>
+        <article>
+          <p class="mono">Dentro da Casa Cala</p>
+          <h2>Projetado <span class="serif">para viver.</span></h2>
+          <p>Sala minimalista em tons claros, sofá branco, luminárias e o silêncio bom de uma casa pensada nos detalhes.</p>
+        </article>
+      </div>
+      <div class="tour-progress"><i id="tourFill"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE / MANIFESTO -->
+<section class="section" id="sobre">
+  <div class="wrap">
+    <p class="kicker mono reveal">Sobre o estúdio</p>
+    <p class="manifesto" id="manifesto">Não desenhamos casas para serem olhadas. Desenhamos lugares para serem <span class="serif">vividos</span> — onde a luz entra na hora certa e cada material tem um porquê.</p>
+
+    <div class="sobre-grid">
+      <div class="reveal">
+        <h2 class="title">Matéria bruta, <span class="serif">vida</span> delicada.</h2>
+        <p class="lead">A LITHO é um estúdio de arquitetura e interiores que trabalha com pedra, concreto, madeira e vidro como quem compõe uma frase: nada sobra, nada falta. Cada projeto começa ouvindo como você vive — e termina numa casa que parece ter sempre existido naquele lugar.</p>
+        <div class="stats">
+          <div class="stat"><b><span data-count="48">0</span><em>+</em></b><span>casas entregues</span></div>
+          <div class="stat"><b><span data-count="12">0</span></b><span>anos de estúdio</span></div>
+          <div class="stat"><b><span data-count="9">0</span></b><span>prêmios de arquitetura</span></div>
+        </div>
+      </div>
+      <figure class="sobre-photo reveal" style="--d:.15s;margin:0">
+        <div class="ph reveal-img"><img src="estudio.jpg" alt="Mesa do estúdio LITHO com maquetes, amostras de pedra e desenhos de projeto" data-parallax="0.08"></div>
+        <figcaption class="mono">O estúdio — maquetes, amostras e luz da tarde</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section processo" style="padding-top:clamp(70px,9vw,110px)">
+  <div class="wrap">
+    <p class="kicker mono reveal">Como nasce uma casa</p>
+    <h2 class="title reveal">Do primeiro traço <span class="serif">à chave</span> na mão.</h2>
+    <div class="steps">
+      <article class="step reveal"><span class="num">01</span><h3>Escuta</h3><p>Antes da planta, a conversa: como você acorda, recebe, descansa. A casa começa no seu jeito de viver.</p></article>
+      <article class="step reveal" style="--d:.1s"><span class="num">02</span><h3>Planta</h3><p>Estudos, maquetes e luz simulada hora a hora, até o desenho ficar inevitável — simples e certo.</p></article>
+      <article class="step reveal" style="--d:.2s"><span class="num">03</span><h3>Matéria</h3><p>Pedra, madeira, vidro e metal escolhidos a dedo, com amostras reais na sua mão antes da obra.</p></article>
+      <article class="step reveal" style="--d:.3s"><span class="num">04</span><h3>Obra</h3><p>Acompanhamos cada etapa no canteiro, do alicerce ao último puxador, sem você precisar se preocupar.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="section" id="projetos">
+  <div class="wrap">
+    <p class="kicker mono reveal">Projetos</p>
+    <h2 class="title reveal">Casas que já <span class="serif">respiram</span> por aí.</h2>
+    <p class="lead reveal">Toque num projeto para abrir a galeria e conhecer cada ambiente.</p>
+
+    <div class="filters reveal" role="group" aria-label="Filtrar projetos">
+      <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="filter" type="button" data-filter="casas" aria-pressed="false">Casas</button>
+      <button class="filter" type="button" data-filter="interiores" aria-pressed="false">Interiores</button>
+    </div>
+
+    <div class="projects" id="projects">
+      <button class="project wide reveal" type="button" data-cat="casas"
+        data-title="Casa Cala" data-catlabel="Casa · Costa" data-meta="Litoral · 2025 · 620 m²"
+        data-desc="Villa de pedra, concreto e vidro sobre a encosta, com piscina de borda infinita voltada para o mar e interiores em tons claros banhados de luz quente.">
+        <img src="casa-cala.jpg" alt="Casa Cala vista de cima, com piscina de borda infinita e o mar ao fundo">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Casa · Costa</span><h3>Casa Cala</h3><span class="meta">Litoral · 2025 · 620 m²</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project tall reveal" type="button" data-cat="casas"
+        data-title="Casa Pedra" data-catlabel="Casa · Serra" data-meta="Serra · 2024 · 480 m²"
+        data-desc="Paredes maciças de pedra aparente, espelho d'água e interiores aquecidos pela luz do entardecer. Uma casa que parece escavada na montanha.">
+        <img src="casa-pedra.jpg" alt="Casa Pedra ao anoitecer, com paredes de pedra, luz quente nas janelas e espelho d'água">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Casa · Serra</span><h3>Casa Pedra</h3><span class="meta">Serra · 2024 · 480 m²</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project reveal" type="button" data-cat="interiores"
+        data-title="Sala Serena" data-catlabel="Interior · Estar" data-meta="Casa Cala · 2025"
+        data-desc="Estar minimalista em branco e areia: sofá baixo, luminária escultural e uma tela em tons de pedra. O silêncio como material de projeto.">
+        <img src="interior.jpg" alt="Sala Serena: sofá branco, luminária de piso e quadro em tons de areia">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Interior · Estar</span><h3>Sala Serena</h3><span class="meta">Casa Cala · 2025</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project reveal" type="button" data-cat="casas"
+        data-title="Casa Brisa" data-catlabel="Casa · Cidade" data-meta="Cidade · 2024 · 390 m²"
+        data-desc="Caixa de concreto suspensa sobre o térreo de vidro, brises que filtram o sol da tarde e um jardim que atravessa a casa inteira.">
+        <img src="casa-brisa.jpg" alt="Casa Brisa ao entardecer: volume de concreto com brises sobre térreo envidraçado e piscina">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Casa · Cidade</span><h3>Casa Brisa</h3><span class="meta">Cidade · 2024 · 390 m²</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project reveal" type="button" data-cat="interiores"
+        data-title="Cozinha de Pedra" data-catlabel="Interior · Cozinha" data-meta="Casa Pedra · 2024"
+        data-desc="Ilhas de pedra exótica, marcenaria de madeira quente e pilares de pedra bruta: cozinhar aqui é um ritual, não uma tarefa.">
+        <img src="cozinha.jpg" alt="Cozinha ampla com ilhas de pedra, madeira e pilares de pedra aparente">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Interior · Cozinha</span><h3>Cozinha de Pedra</h3><span class="meta">Casa Pedra · 2024</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project tall reveal" type="button" data-cat="interiores"
+        data-title="Suíte do Mar" data-catlabel="Interior · Suíte" data-meta="Casa Cala · 2025"
+        data-desc="Vidro curvo do chão ao teto, cortinas que dançam com a brisa e a cama voltada para o horizonte. Acordar dentro da paisagem.">
+        <img src="suite.jpg" alt="Suíte com cama voltada para janela curva de vidro com vista para o mar">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Interior · Suíte</span><h3>Suíte do Mar</h3><span class="meta">Casa Cala · 2025</span></span><span class="open">↗</span></span>
+      </button>
+
+      <button class="project reveal" type="button" data-cat="interiores"
+        data-title="Banho de Pedra" data-catlabel="Interior · Banho" data-meta="Casa Pedra · 2024"
+        data-desc="Banheira escultural cercada por pedra natural e luz zenital. Um spa particular, esculpido dentro da própria casa.">
+        <img src="banho.jpg" alt="Banheiro de pedra natural com banheira branca de imersão">
+        <span class="shade"></span>
+        <span class="info"><span><span class="cat mono">Interior · Banho</span><h3>Banho de Pedra</h3><span class="meta">Casa Pedra · 2024</span></span><span class="open">↗</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAIS -->
+<section class="section materiais" id="materiais">
+  <div class="wrap">
+    <p class="kicker mono reveal">A matéria</p>
+    <h2 class="title reveal">Quatro materiais, <span class="serif">uma</span> assinatura.</h2>
+    <p class="lead reveal">Toque em cada material para ver como ele aparece nas nossas casas.</p>
+
+    <div class="mat-grid">
+      <div class="mat-tabs reveal" role="tablist" aria-label="Materiais">
+        <button class="mat-tab" type="button" role="tab" aria-selected="true" data-mat="pedra"><span class="n">01</span><span class="t">Pedra</span></button>
+        <button class="mat-tab" type="button" role="tab" aria-selected="false" data-mat="vidro"><span class="n">02</span><span class="t">Vidro</span></button>
+        <button class="mat-tab" type="button" role="tab" aria-selected="false" data-mat="madeira"><span class="n">03</span><span class="t">Madeira</span></button>
+        <button class="mat-tab" type="button" role="tab" aria-selected="false" data-mat="luz"><span class="n">04</span><span class="t">Luz</span></button>
+      </div>
+      <div class="mat-view reveal" style="--d:.15s">
+        <div class="mat-photo"><img id="matImg" src="casa-pedra.jpg" alt="Parede de pedra aparente da Casa Pedra ao anoitecer"></div>
+        <p class="mat-text" id="matText">A pedra é a nossa origem — lithos, em grego. Paredes maciças que guardam o frescor do dia e devolvem calor à noite, com a textura que só o tempo sabe fazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMECE UM PROJETO -->
+<section class="section" id="comecar">
+  <div class="wrap">
+    <div class="form-grid">
+      <div class="reveal">
+        <p class="kicker mono">Comece um projeto</p>
+        <h2 class="title">Sua casa começa <span class="serif">numa conversa.</span></h2>
+        <p class="lead">Conte pra gente o que você imagina. Ao enviar, montamos seu briefing e abrimos a conversa no WhatsApp do estúdio — sem compromisso.</p>
+        <div class="contact-lines">
+          <div><span class="mono">Estúdio</span><b>Ponta Grossa · PR</b></div>
+          <div><span class="mono">WhatsApp</span><b>(42) 99999-9999</b></div>
+          <div><span class="mono">E-mail</span><b>ola@litho.arq.br</b></div>
+          <div><span class="mono">Atendimento</span><b>Seg a Sex · 9h às 18h</b></div>
+        </div>
+      </div>
+
+      <form class="project-form reveal" id="projectForm" style="--d:.15s" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="fNome">Seu nome *</label>
+            <input id="fNome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+          </div>
+          <div class="field">
+            <label for="fWhats">Seu WhatsApp *</label>
+            <input id="fWhats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(42) 99999-9999">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="fTipo">Tipo de projeto</label>
+            <select id="fTipo" name="tipo">
+              <option>Casa nova</option>
+              <option>Reforma completa</option>
+              <option>Interiores</option>
+              <option>Casa de campo / praia</option>
+              <option>Comercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCidade">Cidade do terreno / imóvel</label>
+            <input id="fCidade" name="cidade" type="text" placeholder="Ex.: Ponta Grossa — PR">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fOrcamento">Investimento previsto</label>
+          <div class="range-row">
+            <input id="fOrcamento" type="range" min="300000" max="3000000" step="50000" value="900000">
+            <output id="orcamentoOut" for="fOrcamento">R$ 900 mil</output>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fMsg">Como você imagina essa casa?</label>
+          <textarea id="fMsg" name="mensagem" placeholder="Ex.: Quero uma casa térrea de pedra e vidro, com piscina, muita luz e um cantinho pra ler no fim da tarde…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-dark" type="submit">Enviar pelo WhatsApp <span class="arr">→</span></button>
+          <button class="btn btn-line" type="button" id="copyBriefing">Copiar briefing</button>
+        </div>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-big" aria-hidden="true">LITHO</div>
+    <div class="footer-grid">
+      <span class="mono">© 2026 LITHO Arquitetura &amp; Interiores</span>
+      <nav aria-label="Rodapé">
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#comecar">Comece um projeto</a>
+      </nav>
+      <span class="mono">Pedra · Vidro · Luz</span>
+    </div>
+    <p style="color:rgba(240,234,221,.45);font-size:.85rem;margin:22px 0 0">Estúdio conceito para portfólio — imagens, projetos e contatos são ilustrativos.</p>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<!-- GALERIA -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria do projeto">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Fechar galeria">✕</button>
+  <div class="lb-inner">
+    <div class="lb-photo"><img id="lbImg" src="casa-cala.jpg" alt="Foto do projeto selecionado"></div>
+    <div class="lb-info">
+      <div>
+        <p class="cat mono" id="lbCat"></p>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <p class="mono" id="lbMeta" style="margin-top:12px;color:rgba(240,234,221,.6)"></p>
+      </div>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev" type="button" aria-label="Projeto anterior">←</button>
+        <button class="lb-btn" id="lbNext" type="button" aria-label="Próximo projeto">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
